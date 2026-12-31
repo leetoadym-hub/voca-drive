@@ -1,4 +1,4 @@
-const CACHE = 'voca-drive-e1c891f14b';
+const CACHE = 'voca-drive-53de880996';
 self.addEventListener('install', e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(["./", "manifest.webmanifest", "icon-192.png", "icon-512.png", "day01/"])).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('voca-drive-') && k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())));
 self.addEventListener('fetch', e => {
